@@ -10,4 +10,4 @@ Live at **https://bernout0.github.io/gavinjedwedding/**
 - `assets/js/three.min.js`: three.js r149 (MIT), used for the 3D envelope; a flat envelope is shown if WebGL is unavailable
 - `assets/img/`: photos, textures and ornaments
 
-To edit text (names, RSVP date, entourage), change `index.html` and push to `master`; GitHub Pages redeploys automatically.
+To edit text (names, RSVP date, entourage), change `index.html` and push to `main`; GitHub Pages redeploys automatically.

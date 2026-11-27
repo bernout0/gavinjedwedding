@@ -186,7 +186,7 @@
 
     _e3Fail: function () {
       this._e3Dispose();
-      if (this._alive && !this.s.opened) this.set({ env: 'flat' });
+      if (this._alive) this.set({ env: 'flat' });
     },
 
     // A pointed flap as a grid of points: across the fold, and from the fold to the tip.
