@@ -1,6 +1,6 @@
 # Gavin & Jed Wedding Invitation
 
-Static wedding invitation site for Ross Gavin Galing and Jedith Manioso, January 23, 2027, Quezon City.
+Static wedding invitation site for Ross Gavin and Jedith Margaret, January 23, 2027 (ceremony at 2:30 PM), Quezon City.
 
 Live at **https://bernout0.github.io/gavinjedwedding/**
 

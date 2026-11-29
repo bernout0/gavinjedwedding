@@ -49,9 +49,9 @@
     },
 
     // ---- countdown --------------------------------------------------------------------------------------
-    // Time left until 3:00 PM on January 23, 2027 in Manila (UTC+8).
+    // Time left until 2:30 PM on January 23, 2027 in Manila (UTC+8).
     _calc: function () {
-      var target = Date.UTC(2027, 0, 23, 7, 0, 0);
+      var target = Date.UTC(2027, 0, 23, 6, 30, 0);
       var diff = Math.floor((target - Date.now()) / 1000);
       if (diff < 0) diff = 0;
       var two = function (n) { return (n < 10 ? '0' : '') + n; };
