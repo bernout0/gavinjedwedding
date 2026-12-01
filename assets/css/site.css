@@ -63,18 +63,20 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .nav-links a:hover::after{left:clamp(9px,1.2vw,16px);right:clamp(9px,1.2vw,16px)}
 
 /* hero: the photograph on top, the names on a torn band of wine paper below it */
-.hero{position:relative;min-height:clamp(620px,100vh,960px);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
-@supports (height:100svh){.hero{min-height:clamp(620px,100svh,960px)}}
+.hero{position:relative;min-height:clamp(620px,100vh,1200px);overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+@supports (height:100svh){.hero{min-height:clamp(620px,100svh,1200px)}}
 .hero-shot{position:relative;flex:1 1 auto;min-height:300px;overflow:hidden}
 .hero-photo{position:absolute;left:0;right:0;top:-8%;bottom:-8%;z-index:0}
 .hero-ptr{position:absolute;inset:0;transform:translate3d(calc(var(--px,0) * -14px),calc(var(--py,0) * -8px),0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.16);transition:transform 5s cubic-bezier(.16,.7,.2,1) calc(var(--D) - .7s)}
 .wi[data-open="1"] .hero-img{transform:scale(1.04)}
+/* wide screens crop the photo by width: pin the groom's hairline (21% down the photo, which is 66.7vw tall) a fixed distance below the nav */
+@media (min-aspect-ratio:4/3){.hero-img{object-position:50% calc(128px - 14.25vw)}}
 @media (max-aspect-ratio:3/4){.hero-img{object-position:52% 40%}}
 .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(46,8,16,.42) 0,rgba(46,8,16,0) 130px)}
 .hero-band{position:relative;z-index:3;flex:0 0 auto;background:#3B0A14}
 .band-edge{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:32px;z-index:1;pointer-events:none;background:url(../img/deckle-edge-band.png) repeat-x 30% 0/1200px 32px;transform:scaleY(-1);filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
-.hero-copy{position:relative}
+.hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.8vw,10px);padding:clamp(4px,1vw,12px) 20px clamp(44px,4.8vw,62px);text-align:center}
 .hx{opacity:0;transform:translate3d(0,22px,0);transition:opacity 1.2s ease,transform 1.3s cubic-bezier(.16,.8,.24,1)}
 .wi[data-open="1"] .hx{opacity:1;transform:none}
 .wi[data-open="1"] .hx1{transition-delay:calc(var(--D) + .1s)}
@@ -89,6 +91,8 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .nm{font-size:clamp(40px,12.2vw,84px);line-height:1.12}
 .nd{font-size:clamp(20px,2.4vw,30px);font-style:italic;line-height:1;color:#EBD7B0}
 @media (min-width:1000px){.names{flex-direction:row;align-items:baseline;justify-content:center;gap:clamp(8px,1.2vw,20px)}.nm{font-size:clamp(60px,6.3vw,96px)}}
+/* short laptop screens: a slimmer name band leaves room for the whole photo */
+@media (min-width:1000px) and (max-height:900px){.nm{font-size:clamp(54px,8.4vh,84px)}.hero-copy{gap:4px;padding-bottom:clamp(28px,4vh,40px)}}
 
 /* ornament rule */
 .orn{display:flex;align-items:center;justify-content:center;gap:12px}
@@ -266,6 +270,25 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .chart{position:relative;display:block;width:100%;margin:0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#F3E6DC;cursor:zoom-in;box-shadow:0 0 0 1px rgba(227,200,148,.6),0 34px 60px -30px rgba(0,0,0,.75)}
 .chart img{display:block;width:100%;height:auto}
 .chart:focus-visible{outline:2px solid #F6E7C3;outline-offset:5px}
+
+/* hashtag: three instant prints, the middle one captioned with the hashtag */
+.snaps{position:relative;display:flex;justify-content:center;align-items:flex-start;width:min(100%,760px);margin:clamp(8px,1.6vw,18px) 0 clamp(10px,2vw,24px)}
+.snap{--r:0deg;position:relative;margin:0;padding:clamp(8px,1vw,12px) clamp(8px,1vw,12px) 0;background:#FDFBF6;box-shadow:0 1px 2px rgba(67,34,25,.18),0 18px 30px -14px rgba(67,34,25,.45);transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.snap img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.snap:hover{transform:rotate(calc(var(--r) * .4)) translate3d(0,-6px,0)}
+.snap-l,.snap-r{flex:0 0 34%;z-index:1;margin-top:clamp(34px,6vw,64px);padding-bottom:clamp(30px,4.4vw,50px)}
+.snap-l{--r:-8deg;margin-right:-9%}
+.snap-l img{object-position:50% 26%}
+.snap-r{--r:7deg;margin-left:-9%}
+.snap-c{--r:2deg;flex:0 0 48%;z-index:2;container-type:inline-size}
+.snap-c::before{content:"";position:absolute;left:50%;top:-13px;z-index:1;width:38%;height:28px;background:rgba(227,200,148,.6);box-shadow:0 1px 2px rgba(67,34,25,.14);transform:translateX(-50%) rotate(-3deg)}
+.snap-tag{display:block;padding:.3em 0 .42em;white-space:nowrap;font-size:30px;font-size:10.6cqi;line-height:1.2;color:#7A5A22;user-select:all;-webkit-user-select:all}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.snap-tag{background-image:linear-gradient(100deg,#7A5A22 0%,#8C6A2E 50%,#7A5A22 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+@media (max-width:600px){.snap-c{flex-basis:74%}.snap-l,.snap-r{flex-basis:42%;margin-top:44px}.snap-l{margin-right:-30%}.snap-r{margin-left:-30%}}
+[data-copy] .ic-done,[data-copy][data-copied="1"] .ic-copy{display:none}
+[data-copy][data-copied="1"] .ic-done{display:block}
+.vsep{display:inline-block;width:1px;height:1.15em;margin:0 .55em;vertical-align:-.22em;background:currentColor;opacity:.7}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* contact */
 .whos{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(30px,6vw,90px);width:100%}

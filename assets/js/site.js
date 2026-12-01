@@ -100,6 +100,12 @@
         if (self.s.lb && (ev.key === 'Escape' || ev.key === 'Esc')) { ev.preventDefault(); self._closeLb(); }
       };
 
+      // hashtag copy button
+      var copiers = document.querySelectorAll('[data-copy]');
+      for (var q = 0; q < copiers.length; q++) {
+        copiers[q].addEventListener('click', function (ev) { self._copy(ev.currentTarget); });
+      }
+
       this._onScroll = function (ev) { if (self._locked) self._unscroll(ev && ev.target); self._queue(); };
       this._block = function (ev) { if (ev.cancelable) ev.preventDefault(); };
       this._onResize = function () { self._measure(); self._queue(); };
@@ -167,6 +173,59 @@
       document.removeEventListener('keydown', this._onKey);
       if (this._lbReturn) { try { this._lbReturn.focus({ preventScroll: true }); } catch (err) { this._lbReturn.focus(); } }
       this._lbReturn = null;
+    },
+
+    // ---- hashtag ------------------------------------------------------------------------------------------
+    // Copies the hashtag. The clipboard API first, then the old textarea trick; if both are refused
+    // the hashtag on the print is selected so the guest can copy it by hand.
+    _copy: function (btn) {
+      var text = btn.getAttribute('data-copy') || '';
+      var label = btn.querySelector('[data-copy-label]');
+      var status = document.querySelector('[data-copy-status]');
+      var self = this;
+      var idle = btn._idle || (btn._idle = label ? label.textContent : '');
+      var done = function (ok) {
+        clearTimeout(self._copyT);
+        if (label) label.textContent = ok ? 'Copied!' : 'Press and hold the hashtag to copy';
+        btn.setAttribute('data-copied', ok ? '1' : '0');
+        if (status) status.textContent = ok ? 'Hashtag copied' : '';
+        if (!ok) {
+          var tag = document.querySelector('.snap-tag');
+          var sel = window.getSelection && window.getSelection();
+          if (tag && sel && document.createRange) {
+            var range = document.createRange();
+            range.selectNodeContents(tag);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
+        self._copyT = setTimeout(function () {
+          if (label) label.textContent = idle;
+          btn.removeAttribute('data-copied');
+          if (status) status.textContent = '';
+        }, ok ? 2200 : 5000);
+      };
+      var fallback = function () {
+        var ok = false;
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) { ok = false; }
+        try { btn.focus({ preventScroll: true }); } catch (err) { btn.focus(); }
+        done(ok);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else {
+        fallback();
+      }
     },
 
     // ---- the envelope, drawn in 3D --------------------------------------------------------------------------

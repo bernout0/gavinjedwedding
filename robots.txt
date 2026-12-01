@@ -1,0 +1,6 @@
+# This is a private wedding invitation and should not appear in search results.
+# The page itself carries <meta name="robots" content="noindex, ...">, so it is
+# left crawlable on purpose: a search engine has to read that tag to obey it.
+# The photos are kept out of image search here as well.
+User-agent: Googlebot-Image
+Disallow: /
