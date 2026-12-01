@@ -174,8 +174,8 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .mono-dk .wreath-art{background-image:url(../img/wreath-dark.webp)}
 .mono-l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.2em;padding-top:.04em;font-family:'Cormorant Garamond','Iowan Old Style',Georgia,serif;font-weight:500;line-height:1}
 .mono-svg{display:block;fill:currentColor;overflow:visible}
-.mono-l .mono-svg{width:2.7em;height:2.24em}
-.nav-home .mono-svg{width:46px;height:38px}
+.mono-l .mono-svg{width:2.62em;height:2.6em}
+.nav-home .mono-svg{width:40px;height:40px;stroke:currentColor;stroke-width:6px;stroke-linejoin:round}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 /* buttons */
