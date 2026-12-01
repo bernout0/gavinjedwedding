@@ -71,7 +71,10 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .hero-img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.16);transition:transform 5s cubic-bezier(.16,.7,.2,1) calc(var(--D) - .7s)}
 .wi[data-open="1"] .hero-img{transform:scale(1.04)}
 /* wide screens crop the photo by width: pin the groom's hairline (21% down the photo, which is 66.7vw tall) a fixed distance below the nav */
-@media (min-aspect-ratio:4/3){.hero-img{object-position:50% calc(128px - 14.25vw)}}
+@media (min-aspect-ratio:3/4) and (max-aspect-ratio:1/1){.hero-img{object-position:50% 5%}}
+@media (min-aspect-ratio:1/1){.hero-img{object-position:50% min(0px,calc(128px - 14.25vw))}}
+/* with reduced motion the scroll parallax never nudges the photo down, so pin it a little lower */
+@media (min-aspect-ratio:1/1) and (prefers-reduced-motion:reduce){.hero-img{object-position:50% min(0px,calc(152px - 14.25vw))}}
 @media (max-aspect-ratio:3/4){.hero-img{object-position:52% 40%}}
 .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(46,8,16,.42) 0,rgba(46,8,16,0) 130px)}
 .hero-band{position:relative;z-index:3;flex:0 0 auto;background:#3B0A14}
@@ -92,7 +95,7 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .nd{font-size:clamp(20px,2.4vw,30px);font-style:italic;line-height:1;color:#EBD7B0}
 @media (min-width:1000px){.names{flex-direction:row;align-items:baseline;justify-content:center;gap:clamp(8px,1.2vw,20px)}.nm{font-size:clamp(60px,6.3vw,96px)}}
 /* short laptop screens: a slimmer name band leaves room for the whole photo */
-@media (min-width:1000px) and (max-height:900px){.nm{font-size:clamp(54px,8.4vh,84px)}.hero-copy{gap:4px;padding-bottom:clamp(28px,4vh,40px)}}
+@media (min-width:1000px) and (max-height:1000px){.nm{font-size:clamp(54px,8.4vh,84px)}.hero-copy{gap:4px;padding-bottom:clamp(28px,4vh,40px)}}
 
 /* ornament rule */
 .orn{display:flex;align-items:center;justify-content:center;gap:12px}
@@ -282,12 +285,15 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .snap-r{--r:7deg;margin-left:-9%}
 .snap-c{--r:2deg;flex:0 0 48%;z-index:2;container-type:inline-size}
 .snap-c::before{content:"";position:absolute;left:50%;top:-13px;z-index:1;width:38%;height:28px;background:rgba(227,200,148,.6);box-shadow:0 1px 2px rgba(67,34,25,.14);transform:translateX(-50%) rotate(-3deg)}
-.snap-tag{display:block;padding:.3em 0 .42em;white-space:nowrap;font-size:30px;font-size:10.6cqi;line-height:1.2;color:#7A5A22;user-select:all;-webkit-user-select:all}
+.snap-tag{display:block;padding:.3em 0 .42em;white-space:nowrap;font-size:min(30px,6.6vw);font-size:10.6cqi;line-height:1.2;color:#7A5A22;user-select:all;-webkit-user-select:all}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.snap-tag{background-image:linear-gradient(100deg,#7A5A22 0%,#8C6A2E 50%,#7A5A22 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
 @media (max-width:600px){.snap-c{flex-basis:74%}.snap-l,.snap-r{flex-basis:42%;margin-top:44px}.snap-l{margin-right:-30%}.snap-r{margin-left:-30%}}
 [data-copy] .ic-done,[data-copy][data-copied="1"] .ic-copy{display:none}
 [data-copy][data-copied="1"] .ic-done{display:block}
 .vsep{display:inline-block;width:1px;height:1.15em;margin:0 .55em;vertical-align:-.22em;background:currentColor;opacity:.7}
+.nw{white-space:nowrap}
+/* narrow phones: tighter tracking keeps the footer date line and the platform list on one row */
+@media (max-width:380px){.wi .tight-caps{letter-spacing:.12em!important}}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* contact */

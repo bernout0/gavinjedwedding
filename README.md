@@ -2,7 +2,7 @@
 
 Static wedding invitation site for Ross Gavin and Jedith Margaret, January 23, 2027 (ceremony at 2:30 PM), Quezon City.
 
-Live at **https://bernout0.github.io/gavinjedwedding/**
+Live at **https://gavinmyhearttojed.com/** (custom domain set in `CNAME`)
 
 - `index.html`: the page
 - `assets/css/site.css`: styles
