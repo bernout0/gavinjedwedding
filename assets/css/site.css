@@ -278,6 +278,19 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .chart img{display:block;width:100%;height:auto}
 .chart:focus-visible{outline:2px solid #F6E7C3;outline-offset:5px}
 
+/* a few details: the couple's notes for guests, on a paper card that follows the gift guide */
+.faq-card{z-index:2;max-width:880px;margin:0 auto;padding:clamp(44px,6vw,84px) clamp(26px,6vw,80px) clamp(40px,5.6vw,76px);display:flex;flex-direction:column;align-items:center;gap:clamp(22px,3vw,36px)}
+.faq-h{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.wr-h{display:block;font-size:clamp(50px,6.6vw,96px);line-height:1.12;color:#5A0F1E}
+.faq-sub{display:block;font-size:13px;color:#7A5C2A}
+.faq{width:100%;max-width:660px;margin:0;padding:0;list-style:none;counter-reset:faq}
+.faq-i{counter-increment:faq;display:grid;grid-template-columns:clamp(26px,3.4vw,40px) minmax(0,1fr);column-gap:clamp(10px,2vw,20px);padding:clamp(20px,2.6vw,28px) 0;border-top:1px solid rgba(176,141,87,.38)}
+.faq-i:first-child{border-top:0;padding-top:0}
+.faq-i:last-child{padding-bottom:0}
+.faq-i::before{content:counter(faq);grid-row:1/span 2;font-family:'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;font-size:clamp(38px,4.2vw,50px);line-height:.95;color:#B08D57;text-align:center}
+.faq-q{font-size:clamp(21px,2.1vw,25px);font-weight:600;line-height:1.3;color:#4A0D1A;text-wrap:balance}
+.faq-a{margin-top:6px;font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:#5E3A30}
+
 /* hashtag: three instant prints, the middle one captioned with the hashtag */
 .snaps{position:relative;display:flex;justify-content:center;align-items:flex-start;width:min(100%,760px);margin:clamp(8px,1.6vw,18px) 0 clamp(10px,2vw,24px)}
 .snap{--r:0deg;position:relative;margin:0;padding:clamp(8px,1vw,12px) clamp(8px,1vw,12px) 0;background:#FDFBF6;box-shadow:0 1px 2px rgba(67,34,25,.18),0 18px 30px -14px rgba(67,34,25,.45);transform:rotate(var(--r));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -285,7 +298,6 @@ a{color:#7A1E2D}a:hover{color:#4A0D1A}
 .snap:hover{transform:rotate(calc(var(--r) * .4)) translate3d(0,-6px,0)}
 .snap-l,.snap-r{flex:0 0 34%;z-index:1;margin-top:clamp(34px,6vw,64px);padding-bottom:clamp(30px,4.4vw,50px)}
 .snap-l{--r:-8deg;margin-right:-9%}
-.snap-l img{object-position:50% 26%}
 .snap-r{--r:7deg;margin-left:-9%}
 .snap-c{--r:2deg;flex:0 0 48%;z-index:2;container-type:inline-size}
 .snap-c::before{content:"";position:absolute;left:50%;top:-13px;z-index:1;width:38%;height:28px;background:rgba(227,200,148,.6);box-shadow:0 1px 2px rgba(67,34,25,.14);transform:translateX(-50%) rotate(-3deg)}
